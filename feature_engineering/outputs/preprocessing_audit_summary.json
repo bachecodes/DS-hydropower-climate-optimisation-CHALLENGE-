@@ -1,0 +1,39 @@
+{
+  "sample_submission": {
+    "rows": 6014,
+    "unique_sources": 194,
+    "unique_poles": 16,
+    "min_date": "2024-09-24",
+    "max_date": "2024-10-24",
+    "horizon_days": 31,
+    "missing_climate_dates_for_ss": []
+  },
+  "climate": {
+    "raw_hourly_rows": 12228,
+    "raw_min_datetime": "2023-06-03 13:00:00",
+    "raw_max_datetime": "2024-10-25 00:00:00",
+    "trailing_midnight_dropped_from_inst": true,
+    "daily_rows": 510,
+    "daily_min_date": "2023-06-03",
+    "daily_max_date": "2024-10-24",
+    "incomplete_climate_days": 1,
+    "precip_unit_conversion": "raw ERA5-Land cumulative meters (m) de-accumulated at 01:00 reset and multiplied by 1000 -> mm"
+  },
+  "electricity": {
+    "raw_csv_rows": 39147559,
+    "consumer_device_9_mismatch_vs_dev9": 0,
+    "consumer_device_x_mismatch_vs_source": 0,
+    "kwh_formula_max_abs_error": 9.999054535747565e-17,
+    "daily_rows": 136409,
+    "unique_sources": 585,
+    "unique_poles": 39,
+    "sample_submission_sources_found": 194,
+    "daily_min_date": "2023-06-03",
+    "daily_max_date": "2024-09-23",
+    "total_partial_days": 823,
+    "partial_days_at_start_or_end": 823,
+    "partial_days_mid_span": 0,
+    "missing_days_within_source_spans": 0,
+    "elapsed_seconds": 99.58
+  }
+}

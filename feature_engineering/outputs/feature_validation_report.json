@@ -1,0 +1,182 @@
+{
+  "assertions_passed": true,
+  "forbidden_target_cols_in_predictors": [],
+  "train_horizon_days_per_pair_exact_31": true,
+  "test_horizon_days_per_pair_exact_31": true,
+  "test_rows": 6014,
+  "test_unique_sources": 194,
+  "test_ids_exact_match_sample_submission": true,
+  "duplicate_keys_train": 0,
+  "duplicate_keys_test": 0,
+  "partial_days_in_train_targets": 0,
+  "partial_days_in_30d_lookback_train": 0,
+  "partial_days_in_30d_lookback_test": 0,
+  "causal_spot_check_pairs": 20,
+  "causal_spot_check_max_abs_diff": 4.1301488984402113e-07,
+  "rolling_origin_folds": [
+    {
+      "fold_id": 0,
+      "val_origin": "2023-11-27",
+      "val_target_start": "2023-11-28",
+      "val_target_end": "2023-12-28",
+      "max_allowed_train_origin": "2023-10-27",
+      "max_allowed_train_target_date": "2023-11-27",
+      "n_train_rows": 27776,
+      "n_train_origins": 19,
+      "n_val_rows": 6510,
+      "n_val_sources": 210
+    },
+    {
+      "fold_id": 1,
+      "val_origin": "2024-02-25",
+      "val_target_start": "2024-02-26",
+      "val_target_end": "2024-03-27",
+      "max_allowed_train_origin": "2024-01-25",
+      "max_allowed_train_target_date": "2024-02-25",
+      "n_train_rows": 141050,
+      "n_train_origins": 34,
+      "n_val_rows": 11532,
+      "n_val_sources": 372
+    },
+    {
+      "fold_id": 2,
+      "val_origin": "2024-05-25",
+      "val_target_start": "2024-05-26",
+      "val_target_end": "2024-06-25",
+      "max_allowed_train_origin": "2024-04-24",
+      "max_allowed_train_target_date": "2024-05-25",
+      "n_train_rows": 314030,
+      "n_train_origins": 49,
+      "n_val_rows": 11532,
+      "n_val_sources": 372
+    },
+    {
+      "fold_id": 3,
+      "val_origin": "2024-07-18",
+      "val_target_start": "2024-07-19",
+      "val_target_end": "2024-08-18",
+      "max_allowed_train_origin": "2024-06-17",
+      "max_allowed_train_target_date": "2024-07-18",
+      "n_train_rows": 416330,
+      "n_train_origins": 58,
+      "n_val_rows": 8742,
+      "n_val_sources": 282
+    },
+    {
+      "fold_id": 4,
+      "val_origin": "2024-08-23",
+      "val_target_start": "2024-08-24",
+      "val_target_end": "2024-09-23",
+      "max_allowed_train_origin": "2024-07-23",
+      "max_allowed_train_target_date": "2024-08-23",
+      "n_train_rows": 472378,
+      "n_train_origins": 64,
+      "n_val_rows": 9703,
+      "n_val_sources": 313
+    }
+  ],
+  "collinearity_audit_train_only": {
+    "zero_variance_cols": [],
+    "high_correlation_pairs_ge_0_98": [
+      {
+        "col_a": "elec_kwh_roll_mean_7d",
+        "col_b": "elec_current_roll_mean_7d",
+        "abs_corr": 0.9862
+      },
+      {
+        "col_a": "elec_kwh_roll_mean_14d",
+        "col_b": "elec_kwh_ewm_14d",
+        "abs_corr": 0.98402
+      },
+      {
+        "col_a": "elec_kwh_roll_mean_30d",
+        "col_b": "elec_current_roll_mean_30d",
+        "abs_corr": 0.98598
+      },
+      {
+        "col_a": "elec_days_since_last_positive",
+        "col_b": "elec_consec_zero_days",
+        "abs_corr": 1.0
+      },
+      {
+        "col_a": "pole_active_sources_at_origin",
+        "col_b": "pole_active_share_at_origin",
+        "abs_corr": 0.98032
+      },
+      {
+        "col_a": "clim_temp_mean_c",
+        "col_b": "clim_temp_min_c",
+        "abs_corr": 0.98061
+      },
+      {
+        "col_a": "clim_temp_mean_c",
+        "col_b": "clim_temp_max_c",
+        "abs_corr": 0.98817
+      },
+      {
+        "col_a": "clim_freezing_hours",
+        "col_b": "clim_freezing_hours_sum_7d",
+        "abs_corr": 0.98015
+      },
+      {
+        "col_a": "clim_snow_cover_pct",
+        "col_b": "clim_snow_cover_mean_7d",
+        "abs_corr": 0.98678
+      },
+      {
+        "col_a": "clim_dewpoint_depression_c",
+        "col_b": "clim_rel_humidity_pct",
+        "abs_corr": 0.98144
+      },
+      {
+        "col_a": "clim_temp_mean_roll_7d",
+        "col_b": "clim_temp_mean_roll_14d",
+        "abs_corr": 0.99183
+      },
+      {
+        "col_a": "clim_snow_cover_mean_7d",
+        "col_b": "clim_snow_cover_mean_14d",
+        "abs_corr": 0.98978
+      },
+      {
+        "col_a": "clim_temp_mean_roll_14d",
+        "col_b": "clim_temp_mean_roll_30d",
+        "abs_corr": 0.99008
+      },
+      {
+        "col_a": "clim_freezing_hours_sum_7d",
+        "col_b": "clim_freezing_hours_sum_14d",
+        "abs_corr": 0.99356
+      },
+      {
+        "col_a": "clim_freezing_hours_sum_14d",
+        "col_b": "clim_freezing_hours_sum_30d",
+        "abs_corr": 0.9893
+      }
+    ]
+  },
+  "missing_values_train_nonzero": {
+    "elec_days_since_last_positive": 88164,
+    "elec_pos_only_mean_30d": 384493,
+    "elec_pos_only_std_30d": 390321,
+    "elec_pos_only_mean_all": 88164,
+    "elec_pos_only_std_all": 88877,
+    "elec_trend_7d_vs_30d_ratio": 384493,
+    "elec_pf_active_roll_mean_30d": 384493
+  },
+  "missing_values_test_nonzero": {
+    "elec_pos_only_mean_30d": 62,
+    "elec_pos_only_std_30d": 62,
+    "elec_trend_7d_vs_30d_ratio": 62,
+    "elec_pf_active_roll_mean_30d": 62
+  },
+  "train_shape": [
+    524458,
+    130
+  ],
+  "test_shape": [
+    6014,
+    129
+  ],
+  "elapsed_seconds": 40.98
+}

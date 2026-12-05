@@ -1,0 +1,21 @@
+# Raw Zindi datasets and archives
+zindi_original/
+Data.csv
+SampleSubmission.csv
+Kalam Climate Data.xlsx
+*.zip
+
+# Ignore generated Parquet files except the five finalized pipeline outputs
+*.parquet
+!feature_engineering/outputs/train_features.parquet
+!feature_engineering/outputs/test_features.parquet
+!feature_engineering/outputs/daily_electricity_cleaned.parquet
+!feature_engineering/outputs/daily_climate_cleaned.parquet
+!feature_engineering/outputs/source_metadata.parquet
+
+# Python & Jupyter caches / virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/

@@ -1,0 +1,9 @@
+# Verified dependencies for feature_engineering.ipynb, preprocess_pipeline.py, and build_features.py
+# Tested on Python 3.14.3 with pandas 3.0.2, numpy 2.4.4, pyarrow 24.0.0, matplotlib 3.10.9, jupyter 1.1.1
+pandas>=2.0.0
+numpy>=1.24.0
+pyarrow>=14.0.0
+matplotlib>=3.7.0
+jupyter>=1.0.0
+ipykernel>=6.0.0
+nbformat>=5.0.0
