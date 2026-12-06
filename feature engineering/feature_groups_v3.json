@@ -1,0 +1,524 @@
+{
+  "v2_clim_reference_rmse": 7.75204,
+  "v2_clim_features": [
+    "consumer_device_x",
+    "phase",
+    "kwh_lag1",
+    "kwh_lag7",
+    "kwh_lag14",
+    "kwh_lag30",
+    "kwh_mean_7d",
+    "kwh_mean_14d",
+    "kwh_mean_30d",
+    "kwh_max_30d",
+    "kwh_std_30d",
+    "current_mean_30d",
+    "outage_pct_30d",
+    "active_pct_30d",
+    "active_day_share_7d",
+    "active_day_share_14d",
+    "active_day_share_30d",
+    "pos_kwh_mean_30d",
+    "days_since_last_positive",
+    "kwh_ratio_7_30",
+    "growth_30_vs_60",
+    "pole_kwh_mean_30d",
+    "pole_active_share_7d",
+    "day_of_week",
+    "horizon_day",
+    "day_of_year",
+    "temp_mean_target",
+    "temp_min_target",
+    "freezing_hours_target",
+    "snow_cover_mean_target",
+    "snow_cover_roll7_target",
+    "snow_cover_roll14_target",
+    "snow_cover_roll30_target",
+    "temp_mean_roll7_target",
+    "temp_mean_roll14_target",
+    "temp_mean_roll30_target",
+    "snowfall_sum_roll7_target",
+    "snowfall_sum_roll14_target",
+    "snowfall_sum_roll30_target",
+    "rain_only_roll14_target",
+    "snow_melt_target",
+    "temp_roll7_change",
+    "snow_cover_roll7_change"
+  ],
+  "groups_kept": [
+    "E_pole",
+    "B_dist",
+    "F_sys"
+  ],
+  "groups_dropped": [
+    "A_ewm",
+    "J_dow",
+    "H_clim",
+    "C_state",
+    "I_ly",
+    "G_resp",
+    "D_trend"
+  ],
+  "group_evidence": {
+    "A_ewm": {
+      "n_features": 6,
+      "columns": [
+        "ewm_kwh_hl3",
+        "ewm_kwh_hl7",
+        "ewm_kwh_hl14",
+        "ewm_active_hl3",
+        "ewm_active_hl7",
+        "ewm_outage_hl7"
+      ],
+      "single_group_mean_2024_rmse": 7.73948,
+      "single_group_delta_vs_v2": -0.01257,
+      "single_group_recent2024_rmse": 9.48836,
+      "kept_in_greedy": false
+    },
+    "B_dist": {
+      "n_features": 5,
+      "columns": [
+        "dist_last_pos_kwh",
+        "dist_last3_pos_mean",
+        "dist_pos_30d_median",
+        "dist_pos_30d_p90",
+        "dist_max_7d"
+      ],
+      "single_group_mean_2024_rmse": 7.7016,
+      "single_group_delta_vs_v2": -0.05044,
+      "single_group_recent2024_rmse": 9.36525,
+      "kept_in_greedy": true
+    },
+    "C_state": {
+      "n_features": 5,
+      "columns": [
+        "state_consec_zero_days",
+        "state_consec_pos_days",
+        "state_flips_14d",
+        "state_flips_30d",
+        "state_active_share_3d"
+      ],
+      "single_group_mean_2024_rmse": 7.76874,
+      "single_group_delta_vs_v2": 0.0167,
+      "single_group_recent2024_rmse": 9.35041,
+      "kept_in_greedy": false
+    },
+    "D_trend": {
+      "n_features": 3,
+      "columns": [
+        "trend_kwh_slope_14d",
+        "trend_ratio_7_prev7",
+        "trend_days_since_run_start"
+      ],
+      "single_group_mean_2024_rmse": 7.79584,
+      "single_group_delta_vs_v2": 0.0438,
+      "single_group_recent2024_rmse": 9.54095,
+      "kept_in_greedy": false
+    },
+    "E_pole": {
+      "n_features": 5,
+      "columns": [
+        "pole_ewm_kwh_hl7",
+        "pole_active_share_3d",
+        "pole_active_share_14d",
+        "pole_kwh_share_30d",
+        "pole_kwh_rank_30d"
+      ],
+      "single_group_mean_2024_rmse": 7.57027,
+      "single_group_delta_vs_v2": -0.18177,
+      "single_group_recent2024_rmse": 9.42923,
+      "kept_in_greedy": true
+    },
+    "F_sys": {
+      "n_features": 6,
+      "columns": [
+        "sys_active_share_3d",
+        "sys_active_share_7d",
+        "sys_ewm_kwh_hl7",
+        "sys_phase_active_share_3d",
+        "sys_phase_active_share_7d",
+        "sys_phase_ewm_kwh_hl7"
+      ],
+      "single_group_mean_2024_rmse": 7.73929,
+      "single_group_delta_vs_v2": -0.01275,
+      "single_group_recent2024_rmse": 9.35181,
+      "kept_in_greedy": true
+    },
+    "G_resp": {
+      "n_features": 8,
+      "columns": [
+        "resp_cold_kwh_mean",
+        "resp_warm_kwh_mean",
+        "resp_cold_active_rate",
+        "resp_warm_active_rate",
+        "resp_cold_warm_kwh_ratio",
+        "resp_cold_warm_act_ratio",
+        "resp_n_cold_days",
+        "resp_n_warm_days"
+      ],
+      "single_group_mean_2024_rmse": 7.77233,
+      "single_group_delta_vs_v2": 0.02029,
+      "single_group_recent2024_rmse": 9.43768,
+      "kept_in_greedy": false
+    },
+    "H_clim": {
+      "n_features": 5,
+      "columns": [
+        "clim_temp_min_prev3d",
+        "clim_freezing_hours_prev7d",
+        "clim_days_since_snowfall",
+        "clim_hours_below_m5",
+        "clim_snow_cover_diff_origin"
+      ],
+      "single_group_mean_2024_rmse": 7.76142,
+      "single_group_delta_vs_v2": 0.00938,
+      "single_group_recent2024_rmse": 9.36887,
+      "kept_in_greedy": false
+    },
+    "I_ly": {
+      "n_features": 2,
+      "columns": [
+        "ly_kwh_mean",
+        "ly_active_share"
+      ],
+      "single_group_mean_2024_rmse": 7.76987,
+      "single_group_delta_vs_v2": 0.01783,
+      "single_group_recent2024_rmse": 9.39835,
+      "kept_in_greedy": false
+    },
+    "J_dow": {
+      "n_features": 1,
+      "columns": [
+        "dow_kwh_ratio_8w"
+      ],
+      "single_group_mean_2024_rmse": 7.75122,
+      "single_group_delta_vs_v2": -0.00082,
+      "single_group_recent2024_rmse": 9.45418,
+      "kept_in_greedy": false
+    }
+  },
+  "greedy_selection_trace": [
+    {
+      "group": "E_pole",
+      "cand_Mean_2024_RMSE": 7.570271269377031,
+      "gain_vs_prev": 0.18176978603176952,
+      "cand_Recent2024": 9.429233488931063,
+      "prev_Recent2024": 9.460610645305396,
+      "decision": "KEEP"
+    },
+    {
+      "group": "B_dist",
+      "cand_Mean_2024_RMSE": 7.501754610733493,
+      "gain_vs_prev": 0.06851665864353773,
+      "cand_Recent2024": 9.1639442920278,
+      "prev_Recent2024": 9.429233488931063,
+      "decision": "KEEP"
+    },
+    {
+      "group": "F_sys",
+      "cand_Mean_2024_RMSE": 7.4657336833019246,
+      "gain_vs_prev": 0.036020927431568595,
+      "cand_Recent2024": 9.127883451905403,
+      "prev_Recent2024": 9.1639442920278,
+      "decision": "KEEP"
+    },
+    {
+      "group": "A_ewm",
+      "cand_Mean_2024_RMSE": 7.569818657747036,
+      "gain_vs_prev": -0.10408497444511156,
+      "cand_Recent2024": 9.217887351717621,
+      "prev_Recent2024": 9.127883451905403,
+      "decision": "DROP"
+    },
+    {
+      "group": "J_dow",
+      "cand_Mean_2024_RMSE": 7.530359781696809,
+      "gain_vs_prev": -0.06462609839488476,
+      "cand_Recent2024": 9.26368842715641,
+      "prev_Recent2024": 9.127883451905403,
+      "decision": "DROP"
+    },
+    {
+      "group": "H_clim",
+      "cand_Mean_2024_RMSE": 7.565157404334701,
+      "gain_vs_prev": -0.09942372103277641,
+      "cand_Recent2024": 9.31295104023874,
+      "prev_Recent2024": 9.127883451905403,
+      "decision": "DROP"
+    },
+    {
+      "group": "C_state",
+      "cand_Mean_2024_RMSE": 7.494479101513484,
+      "gain_vs_prev": -0.028745418211559404,
+      "cand_Recent2024": 9.160187006588068,
+      "prev_Recent2024": 9.127883451905403,
+      "decision": "DROP"
+    },
+    {
+      "group": "I_ly",
+      "cand_Mean_2024_RMSE": 7.447873800851948,
+      "gain_vs_prev": 0.017859882449976716,
+      "cand_Recent2024": 9.113953461599808,
+      "prev_Recent2024": 9.127883451905403,
+      "decision": "DROP"
+    },
+    {
+      "group": "G_resp",
+      "cand_Mean_2024_RMSE": 7.453205211664564,
+      "gain_vs_prev": 0.012528471637360816,
+      "cand_Recent2024": 8.91691758393818,
+      "prev_Recent2024": 9.127883451905403,
+      "decision": "DROP"
+    },
+    {
+      "group": "D_trend",
+      "cand_Mean_2024_RMSE": 7.493556724265676,
+      "gain_vs_prev": -0.02782304096375121,
+      "cand_Recent2024": 9.186743425091276,
+      "prev_Recent2024": 9.127883451905403,
+      "decision": "DROP"
+    }
+  ],
+  "selected_unpruned_features": [
+    "consumer_device_x",
+    "phase",
+    "kwh_lag1",
+    "kwh_lag7",
+    "kwh_lag14",
+    "kwh_lag30",
+    "kwh_mean_7d",
+    "kwh_mean_14d",
+    "kwh_mean_30d",
+    "kwh_max_30d",
+    "kwh_std_30d",
+    "current_mean_30d",
+    "outage_pct_30d",
+    "active_pct_30d",
+    "active_day_share_7d",
+    "active_day_share_14d",
+    "active_day_share_30d",
+    "pos_kwh_mean_30d",
+    "days_since_last_positive",
+    "kwh_ratio_7_30",
+    "growth_30_vs_60",
+    "pole_kwh_mean_30d",
+    "pole_active_share_7d",
+    "day_of_week",
+    "horizon_day",
+    "day_of_year",
+    "temp_mean_target",
+    "temp_min_target",
+    "freezing_hours_target",
+    "snow_cover_mean_target",
+    "snow_cover_roll7_target",
+    "snow_cover_roll14_target",
+    "snow_cover_roll30_target",
+    "temp_mean_roll7_target",
+    "temp_mean_roll14_target",
+    "temp_mean_roll30_target",
+    "snowfall_sum_roll7_target",
+    "snowfall_sum_roll14_target",
+    "snowfall_sum_roll30_target",
+    "rain_only_roll14_target",
+    "snow_melt_target",
+    "temp_roll7_change",
+    "snow_cover_roll7_change",
+    "pole_ewm_kwh_hl7",
+    "pole_active_share_3d",
+    "pole_active_share_14d",
+    "pole_kwh_share_30d",
+    "pole_kwh_rank_30d",
+    "dist_last_pos_kwh",
+    "dist_last3_pos_mean",
+    "dist_pos_30d_median",
+    "dist_pos_30d_p90",
+    "dist_max_7d",
+    "sys_active_share_3d",
+    "sys_active_share_7d",
+    "sys_ewm_kwh_hl7",
+    "sys_phase_active_share_3d",
+    "sys_phase_active_share_7d",
+    "sys_phase_ewm_kwh_hl7"
+  ],
+  "collinear_dropped_corr97": [
+    {
+      "dropped": "kwh_std_30d",
+      "kept": "dist_pos_30d_p90",
+      "abs_corr": 0.97683
+    },
+    {
+      "dropped": "pos_kwh_mean_30d",
+      "kept": "dist_pos_30d_p90",
+      "abs_corr": 0.97805
+    },
+    {
+      "dropped": "kwh_max_30d",
+      "kept": "dist_pos_30d_p90",
+      "abs_corr": 0.9825
+    },
+    {
+      "dropped": "sys_active_share_7d",
+      "kept": "sys_active_share_3d",
+      "abs_corr": 0.99291
+    },
+    {
+      "dropped": "sys_ewm_kwh_hl7",
+      "kept": "sys_phase_ewm_kwh_hl7",
+      "abs_corr": 0.98307
+    },
+    {
+      "dropped": "sys_phase_active_share_3d",
+      "kept": "sys_active_share_3d",
+      "abs_corr": 0.99946
+    },
+    {
+      "dropped": "sys_phase_active_share_7d",
+      "kept": "sys_active_share_3d",
+      "abs_corr": 0.99252
+    },
+    {
+      "dropped": "temp_mean_roll7_target",
+      "kept": "temp_mean_target",
+      "abs_corr": 0.97911
+    },
+    {
+      "dropped": "temp_mean_roll14_target",
+      "kept": "temp_mean_target",
+      "abs_corr": 0.97002
+    },
+    {
+      "dropped": "snow_cover_roll7_target",
+      "kept": "snow_cover_roll14_target",
+      "abs_corr": 0.98851
+    },
+    {
+      "dropped": "temp_min_target",
+      "kept": "temp_mean_target",
+      "abs_corr": 0.98276
+    },
+    {
+      "dropped": "kwh_mean_30d",
+      "kept": "current_mean_30d",
+      "abs_corr": 0.97623
+    }
+  ],
+  "selected_pruned_features": [
+    "consumer_device_x",
+    "phase",
+    "kwh_lag1",
+    "kwh_lag7",
+    "kwh_lag14",
+    "kwh_lag30",
+    "kwh_mean_7d",
+    "kwh_mean_14d",
+    "current_mean_30d",
+    "outage_pct_30d",
+    "active_pct_30d",
+    "active_day_share_7d",
+    "active_day_share_14d",
+    "active_day_share_30d",
+    "days_since_last_positive",
+    "kwh_ratio_7_30",
+    "growth_30_vs_60",
+    "pole_kwh_mean_30d",
+    "pole_active_share_7d",
+    "day_of_week",
+    "horizon_day",
+    "day_of_year",
+    "temp_mean_target",
+    "freezing_hours_target",
+    "snow_cover_mean_target",
+    "snow_cover_roll14_target",
+    "snow_cover_roll30_target",
+    "temp_mean_roll30_target",
+    "snowfall_sum_roll7_target",
+    "snowfall_sum_roll14_target",
+    "snowfall_sum_roll30_target",
+    "rain_only_roll14_target",
+    "snow_melt_target",
+    "temp_roll7_change",
+    "snow_cover_roll7_change",
+    "pole_ewm_kwh_hl7",
+    "pole_active_share_3d",
+    "pole_active_share_14d",
+    "pole_kwh_share_30d",
+    "pole_kwh_rank_30d",
+    "dist_last_pos_kwh",
+    "dist_last3_pos_mean",
+    "dist_pos_30d_median",
+    "dist_pos_30d_p90",
+    "dist_max_7d",
+    "sys_active_share_3d",
+    "sys_phase_ewm_kwh_hl7"
+  ],
+  "selected_pruned_mean_2024_rmse": 7.59018,
+  "selected_pruned_recent2024_rmse": 9.20825,
+  "all_new_groups": {
+    "A_ewm": [
+      "ewm_kwh_hl3",
+      "ewm_kwh_hl7",
+      "ewm_kwh_hl14",
+      "ewm_active_hl3",
+      "ewm_active_hl7",
+      "ewm_outage_hl7"
+    ],
+    "B_dist": [
+      "dist_last_pos_kwh",
+      "dist_last3_pos_mean",
+      "dist_pos_30d_median",
+      "dist_pos_30d_p90",
+      "dist_max_7d"
+    ],
+    "C_state": [
+      "state_consec_zero_days",
+      "state_consec_pos_days",
+      "state_flips_14d",
+      "state_flips_30d",
+      "state_active_share_3d"
+    ],
+    "D_trend": [
+      "trend_kwh_slope_14d",
+      "trend_ratio_7_prev7",
+      "trend_days_since_run_start"
+    ],
+    "E_pole": [
+      "pole_ewm_kwh_hl7",
+      "pole_active_share_3d",
+      "pole_active_share_14d",
+      "pole_kwh_share_30d",
+      "pole_kwh_rank_30d"
+    ],
+    "F_sys": [
+      "sys_active_share_3d",
+      "sys_active_share_7d",
+      "sys_ewm_kwh_hl7",
+      "sys_phase_active_share_3d",
+      "sys_phase_active_share_7d",
+      "sys_phase_ewm_kwh_hl7"
+    ],
+    "G_resp": [
+      "resp_cold_kwh_mean",
+      "resp_warm_kwh_mean",
+      "resp_cold_active_rate",
+      "resp_warm_active_rate",
+      "resp_cold_warm_kwh_ratio",
+      "resp_cold_warm_act_ratio",
+      "resp_n_cold_days",
+      "resp_n_warm_days"
+    ],
+    "H_clim": [
+      "clim_temp_min_prev3d",
+      "clim_freezing_hours_prev7d",
+      "clim_days_since_snowfall",
+      "clim_hours_below_m5",
+      "clim_snow_cover_diff_origin"
+    ],
+    "I_ly": [
+      "ly_kwh_mean",
+      "ly_active_share"
+    ],
+    "J_dow": [
+      "dow_kwh_ratio_8w"
+    ]
+  }
+}
