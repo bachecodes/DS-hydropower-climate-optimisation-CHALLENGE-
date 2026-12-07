@@ -1,0 +1,17 @@
+# Python environments
+.venv/
+venv/
+__pycache__/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Raw and large datasets
+Data.csv
+electricity_cleaned*.csv
+Climate Data/
+__MACOSX/
+
+# Temporary files
+*.log
+.DS_Store
